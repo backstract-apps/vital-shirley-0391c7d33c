@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: vital-shirley-0391c7d33c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-dbf1cb-coll-c23c28d8d0eb4d83b3786207ad00a389/ # e.g. /infallible-naveen-... vital-shirley-0391c7d33c/
+  scaleTargetRef:
+    name: vital-shirley-0391c7d33c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: vital-shirley-0391c7d33c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
