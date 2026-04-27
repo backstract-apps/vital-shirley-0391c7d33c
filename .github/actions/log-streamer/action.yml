@@ -45,9 +45,11 @@ runs:
             '{run_id: $run_id, step: $step, repository: $repo, branch: $branch, commit_sha: $commit_sha, actor: $actor, logs: $logs}')
 
           curl -s -X POST "$STREAM_ENDPOINT" \
+            --connect-timeout 2 \
+            --max-time 5 \
             -H "Content-Type: application/json" \
             -H "Authorization: Bearer $STREAM_TOKEN" \
-            -d "$json" > /dev/null || true
+            -d "$json" > /dev/null 2>&1 &
 
           buffer=()
         }
